@@ -1,0 +1,33 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="TextBoxShadow.Border" TargetType="{x:Type Border}">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{StaticResource cardBg}" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect
+                    BlurRadius="6"
+                    Opacity="0.5"
+                    ShadowDepth="3"
+                    Color="{StaticResource mainShadow}" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SideShadow.Border" TargetType="{x:Type Border}">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="{StaticResource leftSideBar}" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect
+                    BlurRadius="6"
+                    Opacity="0.5"
+                    ShadowDepth="0"
+                    Color="{StaticResource sideShadow}" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,177 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <Style x:Key="Base.ToggleButton" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Foreground" Value="{StaticResource cardText}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+
+    <Style
+        x:Key="treeViewItem.Expander.ToggleButton"
+        BasedOn="{StaticResource Base.ToggleButton}"
+        TargetType="{x:Type ToggleButton}">
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Border Background="Transparent" CornerRadius="5">
+                        <md:PackIcon
+                            x:Name="expandIcon"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource leftSidebarTextSecondary}"
+                            Kind="ArrowExpandDown"
+                            RenderTransformOrigin="0.5,0.5">
+                            <md:PackIcon.RenderTransform>
+                                <RotateTransform x:Name="rotateTransform" Angle="0" />
+                            </md:PackIcon.RenderTransform>
+                        </md:PackIcon>
+                        <i:Interaction.Triggers>
+                            <i:DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                                <i:GoToStateAction StateName="Checked" />
+                            </i:DataTrigger>
+                            <i:DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                                <i:GoToStateAction StateName="UnChecked" />
+                            </i:DataTrigger>
+                        </i:Interaction.Triggers>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CheckStatus">
+                                <VisualState x:Name="Checked">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="rotateTransform"
+                                            Storyboard.TargetProperty="Angle"
+                                            From="0"
+                                            To="180"
+                                            Duration="0:0:0:1" />
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="UnChecked">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="rotateTransform"
+                                            Storyboard.TargetProperty="Angle"
+                                            From="180"
+                                            To="0"
+                                            Duration="0:0:0:1" />
+                                    </Storyboard>
+
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Border>
+
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style
+        x:Key="SwitchContent.ToggleButton"
+        BasedOn="{StaticResource Base.ToggleButton}"
+        TargetType="{x:Type ToggleButton}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Grid Background="Transparent">
+                        <Border
+                            x:Name="CheckBorder"
+                            CornerRadius="10"
+                            Style="{StaticResource SideShadow.Border}"
+                            Opacity="1.0">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="CheckTransform" ScaleX="1" ScaleY="1" />
+                            </Border.RenderTransform>
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Content="{TemplateBinding Content}" />
+                        </Border>
+                        <Border
+                            x:Name="UnCheckBorder"
+                            CornerRadius="10"
+                            Opacity="0.5"
+                            Style="{StaticResource SideShadow.Border}">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="UnCheckTransform" ScaleX="0" ScaleY="0" />
+                            </Border.RenderTransform>
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Content="{Binding (md:ToggleButtonAssist.OnContent), RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Border>
+                        <i:Interaction.Triggers>
+                            <i:DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                                <i:GoToStateAction StateName="Check" />
+                            </i:DataTrigger>
+                            <i:DataTrigger Binding="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                                <i:GoToStateAction StateName="UnCheck" />
+                            </i:DataTrigger>
+                        </i:Interaction.Triggers>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CheckState">
+                                <VisualState x:Name="Check">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="CheckTransform"
+                                            Storyboard.TargetProperty="ScaleX"
+                                            To="1"
+                                            Duration="0:0:0.2" />
+
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="CheckTransform"
+                                            Storyboard.TargetProperty="ScaleY"
+                                            To="1"
+                                            Duration="0:0:0.2" />
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="UnCheckTransform"
+                                            Storyboard.TargetProperty="ScaleX"
+                                            To="0"
+                                            Duration="0:0:0.2" />
+
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="UnCheckTransform"
+                                            Storyboard.TargetProperty="ScaleY"
+                                            To="0"
+                                            Duration="0:0:0.2" />
+
+                                    </Storyboard>
+                                </VisualState>
+                                <VisualState x:Name="UnCheck">
+                                    <Storyboard>
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="CheckTransform"
+                                            Storyboard.TargetProperty="ScaleX"
+                                            To="0"
+                                            Duration="0:0:0.2" />
+
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="CheckTransform"
+                                            Storyboard.TargetProperty="ScaleY"
+                                            To="0"
+                                            Duration="0:0:0.2" />
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="UnCheckTransform"
+                                            Storyboard.TargetProperty="ScaleX"
+                                            To="1"
+                                            Duration="0:0:0.2" />
+
+                                        <DoubleAnimation
+                                            Storyboard.TargetName="UnCheckTransform"
+                                            Storyboard.TargetProperty="ScaleY"
+                                            To="1"
+                                            Duration="0:0:0.2" />
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

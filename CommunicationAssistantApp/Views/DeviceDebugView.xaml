@@ -1,0 +1,250 @@
+﻿<UserControl
+    x:Class="CommunicationAssistantApp.Views.DeviceDebugView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converter="clr-namespace:CommunicationAssistantApp.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:enum="clr-namespace:CommunicationAssistantApp.Models.Enums"
+    xmlns:exten="clr-namespace:CommunicationAssistantApp.Extensions"
+    xmlns:hd="https://handyorg.github.io/handycontrol"
+    xmlns:local="clr-namespace:CommunicationAssistantApp.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:model="clr-namespace:CommunicationAssistantApp.Models"
+    xmlns:prism="http://prismlibrary.com/"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="{StaticResource mainContentBg}"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <converter:BoolVisibilityConverter x:Key="boolVisibilityConverter" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="10*" />
+            <RowDefinition Height="2*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                FontSize="25"
+                FontWeight="Black"
+                Foreground="{StaticResource mainContentTextPrimary}"
+                Text="调试页面 " />
+            <DockPanel>
+                <Button
+                    HorizontalAlignment="Left"
+                    Command="{Binding OpenCommand}"
+                    Content="{md:PackIcon Kind=Play,
+                                          Size=25}"
+                    Foreground="{StaticResource mainContentTextHigh}"
+                    IsEnabled="{Binding IsOpened}"
+                    Style="{StaticResource MaterialDesignIconButton}" />
+                <Button
+                    HorizontalAlignment="Left"
+                    Command="{Binding CloseCommand}"
+                    Content="{md:PackIcon Kind=Stop,
+                                          Size=25}"
+                    Foreground="{StaticResource mainContentTextHigh}"
+                    IsEnabled="{Binding IsOpened}"
+                    Style="{StaticResource MaterialDesignIconButton}" />
+                <Button
+                    HorizontalAlignment="Left"
+                    Command="{Binding ClearCommand}"
+                    Content="{md:PackIcon Kind=Delete,
+                                          Size=25}"
+                    Foreground="{StaticResource mainContentTextHigh}"
+                    Style="{StaticResource MaterialDesignIconButton}" />
+            </DockPanel>
+        </Grid>
+
+        <DockPanel Grid.Row="1" LastChildFill="True">
+            <hd:ScrollViewer>
+                <ItemsControl Background="Transparent" ItemsSource="{Binding MessageList}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel
+                                VirtualizingPanel.CacheLength="2"
+                                VirtualizingPanel.CacheLengthUnit="Page"
+                                VirtualizingPanel.IsVirtualizing="True"
+                                VirtualizingPanel.IsVirtualizingWhenGrouping="True"
+                                VirtualizingPanel.VirtualizationMode="Recycling" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.Resources>
+                        <DataTemplate DataType="{x:Type model:Message}">
+                            <Border Style="{StaticResource BorderMessage}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock
+                                        Margin="10"
+                                        Text="{Binding DateTime}"
+                                        TextWrapping="Wrap" />
+                                    <TextBlock
+                                        Margin="10"
+                                        Text="{Binding Content}"
+                                        TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.Resources>
+                </ItemsControl>
+            </hd:ScrollViewer>
+        </DockPanel>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*" />
+                <ColumnDefinition Width="2" />
+                <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30" />
+                    <RowDefinition Height="50" />
+                </Grid.RowDefinitions>
+                <ComboBox md:TextFieldAssist.PrefixText="设备名称:"
+                    Grid.Row="0"
+                    Background="{StaticResource topNavBg}"
+                    ItemsSource="{Binding DeviceNames}"
+                    SelectedItem="{Binding DeviceName}"
+                    Style="{StaticResource Input.Combox}" />
+                <Button
+                    Grid.Row="1"
+                    Height="25"
+                    MinWidth="60"
+                    Margin="0,0,70,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    md:TextFieldAssist.SuffixText="写入"
+                    Command="{Binding WriteCommand, IsAsync=True}"
+                    Style="{StaticResource Icon.Button}">
+                    <md:PackIcon Kind="DownloadOutline" />
+                </Button>
+
+                <Button
+                    Grid.Row="1"
+                    Height="25"
+                    MinWidth="60"
+                    Margin="0,0,-70,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    md:TextFieldAssist.SuffixText="读取"
+                    Command="{Binding ReadCommand, IsAsync=True}"
+                    Style="{StaticResource Icon.Button}">
+                    <md:PackIcon Kind="StoreSearchOutline" />
+                </Button>
+
+            </Grid>
+            <GridSplitter
+                Grid.Column="1"
+                Width="2"
+                HorizontalAlignment="Stretch"
+                Background="{StaticResource cardBg}"
+                ResizeBehavior="PreviousAndNext"
+                ResizeDirection="Columns"
+                ShowsPreview="True" />
+            <Grid Grid.Column="2">
+                <StackPanel HorizontalAlignment="Left" Orientation="Vertical">
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+
+                        <TextBlock
+                            Width="40"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource mainContentTextSecondary}"
+                            Text="地址:" />
+                        <TextBox
+                            MinWidth="60"
+                            Margin="5"
+                            Background="{StaticResource topNavBg}"
+                            Foreground="{StaticResource mainContentTextPrimary}"
+                            Style="{StaticResource Input.TextBox}"
+                            Text="{Binding Address}" />
+                        <TextBlock
+                            Width="55"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource mainContentTextSecondary}"
+                            Text="读取长度:"
+                            Visibility="{Binding IsModbusDevice, Converter={StaticResource boolVisibilityConverter}, Mode=OneWay}" />
+                        <TextBox
+                            MinWidth="60"
+                            Margin="5"
+                            Background="{StaticResource topNavBg}"
+                            Foreground="{StaticResource mainContentTextPrimary}"
+                            Style="{StaticResource Input.TextBox}"
+                            Text="{Binding ReadLeng}"
+                            Visibility="{Binding IsModbusDevice, Converter={StaticResource boolVisibilityConverter}, Mode=OneWay}" />
+                        <TextBlock
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource mainContentTextSecondary}"
+                            Text="数据类型:" />
+                        <ComboBox
+                            MinWidth="60"
+                            Margin="5"
+                            Background="{StaticResource topNavBg}"
+                            Foreground="{StaticResource mainContentBg}"
+                            ItemsSource="{Binding Source={exten:EnumBindingSource EnumType={x:Type enum:DataType}}}"
+                            SelectedItem="{Binding DataType}"
+                            Style="{StaticResource Input.Combox}" />
+
+
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock
+                            Width="40"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource mainContentTextSecondary}"
+                            Text="功能码:"
+                            Visibility="{Binding IsModbusDevice, Converter={StaticResource boolVisibilityConverter}, Mode=OneWay}" />
+                        <TextBox
+                            MinWidth="60"
+                            Margin="5"
+                            Background="{StaticResource topNavBg}"
+                            Foreground="{StaticResource mainContentTextPrimary}"
+                            Style="{StaticResource Input.TextBox}"
+                            Text="{Binding FunctionCode}"
+                            Visibility="{Binding IsModbusDevice, Converter={StaticResource boolVisibilityConverter}, Mode=OneWay}" />
+                        <TextBlock
+                            Width="55"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource mainContentTextSecondary}"
+                            Text="站号:   "
+                            Visibility="{Binding IsModbusDevice, Converter={StaticResource boolVisibilityConverter}, Mode=OneWay}" />
+                        <TextBox
+                            MinWidth="60"
+                            Margin="5"
+                            Background="{StaticResource topNavBg}"
+                            Foreground="{StaticResource mainContentTextPrimary}"
+                            Style="{StaticResource Input.TextBox}"
+                            Text="{Binding StationNumber}"
+                            Visibility="{Binding IsModbusDevice, Converter={StaticResource boolVisibilityConverter}, Mode=OneWay}" />
+                        <TextBlock
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource mainContentTextSecondary}"
+                            Text="写入值:   " />
+                        <TextBox
+                            MinWidth="60"
+                            Margin="5"
+                            Background="{StaticResource topNavBg}"
+                            Foreground="{StaticResource mainContentTextPrimary}"
+                            Style="{StaticResource Input.TextBox}"
+                            Text="{Binding WriteValue}" />
+
+
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Grid>
+        <StackPanel Grid.Row="2" Orientation="Vertical" />
+
+    </Grid>
+</UserControl>

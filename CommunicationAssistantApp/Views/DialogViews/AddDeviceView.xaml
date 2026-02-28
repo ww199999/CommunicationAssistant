@@ -1,0 +1,758 @@
+﻿<UserControl
+    x:Class="CommunicationAssistantApp.Views.DialogViews.AddDeviceView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:enum="clr-namespace:CommunicationAssistantApp.Models.Enums"
+    xmlns:exten="clr-namespace:CommunicationAssistantApp.Extensions"
+    xmlns:hd="https://handyorg.github.io/handycontrol"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:local="clr-namespace:CommunicationAssistantApp.Views.DialogViews"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:vm="clr-namespace:CommunicationAssistantApp.ViewModels.DialogViewModels"
+    MinWidth="500"
+    d:Background="White"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    prism:RegionManager.RegionManager="{Binding RegionManager}"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="{StaticResource MaterialDesignDarkSeparatorBackground}"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <DataTemplate  DataType="{x:Type vm:AllenBradleyDeviceViewModel}">
+            <DockPanel>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    DockPanel.Dock="Top"
+                    FontSize="20"
+                    FontWeight="Black"
+                    Text="罗克韦尔设备配置" />
+                <StackPanel
+                    Margin="5"
+                    HorizontalAlignment="Center"
+                    DockPanel.Dock="Top"
+                    Orientation="Vertical">
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="设备名称:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写设备名称"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding DeviceName}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="Ip地址:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写Ip地址"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Ip}" />
+                    </StackPanel>
+
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="端口号" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写端口号"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Port}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="插槽" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写插槽"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Slot}" />
+                    </StackPanel>
+                </StackPanel>
+
+
+            </DockPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MitsubishiDeviceViewModel}">
+            <DockPanel>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    DockPanel.Dock="Top"
+                    FontSize="20"
+                    FontWeight="Black"
+                    Text="三菱设备配置" />
+                <StackPanel
+                    Margin="5"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical">
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="设备名称:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写设备名称"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding DeviceName}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="型号:" />
+                        <ComboBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="选择型号"
+                            ItemsSource="{Binding Source={exten:EnumBindingSource EnumType=enum:MitsubishiType}}"
+                            SelectedItem="{Binding mitsubishiType}"
+                            Style="{StaticResource MaterialDesignFilledComboBox}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="Ip地址:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写Ip地址"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Ip}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="端口号" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写端口号"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Port}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="机架号" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写机架号"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Rack}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="槽号" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写槽号"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Slot}" />
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ModbusRtuDeviceViewModel}">
+            <DockPanel>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    DockPanel.Dock="Top"
+                    FontSize="20"
+                    FontWeight="Black"
+                    Text="ModbusRtu设备配置" />
+                <StackPanel
+                    Margin="5"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical">
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="设备名称:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写设备名称"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding DeviceName}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="串口:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写串口"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding ComPort}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="波特率:" />
+                        <ComboBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="选择波特率"
+                            ItemsSource="{Binding Source={exten:EnumBindingSource EnumType=enum:BaudRate}}"
+                            SelectedItem="{Binding BaudRate}"
+                            Style="{StaticResource MaterialDesignFilledComboBox}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="校验位:" />
+                        <ComboBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="选择校验位"
+                            ItemsSource="{Binding Source={exten:EnumBindingSource EnumType=enum:Parity}}"
+                            SelectedItem="{Binding Parity}"
+                            Style="{StaticResource MaterialDesignFilledComboBox}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="数据位:" />
+                        <ComboBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="选择数据位"
+                            ItemsSource="{Binding Source={exten:EnumBindingSource EnumType=enum:DataBits}}"
+                            SelectedItem="{Binding DataBits}"
+                            Style="{StaticResource MaterialDesignFilledComboBox}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="停止位:" />
+                        <ComboBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="选择停止位"
+                            ItemsSource="{Binding Source={exten:EnumBindingSource EnumType=enum:StopBits}}"
+                            SelectedItem="{Binding StopBits}"
+                            Style="{StaticResource MaterialDesignFilledComboBox}" />
+                    </StackPanel>
+
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ModbusTcpDeviceViewModel}">
+            <DockPanel>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    DockPanel.Dock="Top"
+                    FontSize="20"
+                    FontWeight="Black"
+                    Text="ModbusTcp设备配置" />
+                <StackPanel
+                    Margin="5"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical">
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="设备名称:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写设备名称"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding DeviceName}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="Ip地址:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写Ip地址"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Ip}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="端口号" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写端口号"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Port}" />
+                    </StackPanel>
+
+
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OmronFinsDeviceViewModel}">
+            <DockPanel>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    DockPanel.Dock="Top"
+                    FontSize="20"
+                    FontWeight="Black"
+                    Text="欧姆龙设备配置" />
+                <StackPanel
+                    Margin="5"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical">
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="设备名称:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写设备名称"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding DeviceName}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="Ip地址:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写Ip地址"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Ip}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="端口号" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写端口号"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Port}" />
+                    </StackPanel>
+
+
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SiemensDeviceViewModel}">
+            <DockPanel>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    DockPanel.Dock="Top"
+                    FontSize="20"
+                    FontWeight="Black"
+                    Text="西门子设备配置" />
+                <StackPanel
+                    Margin="5"
+                    HorizontalAlignment="Center"
+                    Orientation="Vertical">
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="设备名称:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写设备名称"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding DeviceName}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="型号:" />
+                        <ComboBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="选择型号"
+                            ItemsSource="{Binding Source={exten:EnumBindingSource EnumType=enum:SiemensType}}"
+                            SelectedItem="{Binding SiemensType}"
+                            Style="{StaticResource MaterialDesignFilledComboBox}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="Ip地址:" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写Ip地址"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Ip}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="端口号" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写端口号"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Port}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="机架号" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写机架号"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Rack}" />
+                    </StackPanel>
+                    <StackPanel
+                        Margin="5"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Orientation="Horizontal">
+                        <TextBlock
+                            Width="80"
+                            Margin="5"
+                            VerticalAlignment="Center"
+                            FontSize="15"
+                            Text="槽号" />
+                        <TextBox
+                            Width="120"
+                            VerticalAlignment="Center"
+                            md:HintAssist.Hint="填写槽号"
+                            Style="{StaticResource MaterialDesignFilledTextBox}"
+                            Text="{Binding Slot}" />
+                    </StackPanel>
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+    <DockPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*" />
+                <RowDefinition Height="10*" />
+                <RowDefinition Height="2*" />
+            </Grid.RowDefinitions>
+
+            <ComboBox
+                x:Name="cbx_type"
+                Grid.Row="0"
+                HorizontalAlignment="Center"
+                md:HintAssist.Hint="请选择设备协议"
+                IsEnabled="{Binding IsAdd}"
+                ItemsSource="{Binding Source={exten:EnumBindingSource EnumType=enum:DeviceType}}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="SelectionChanged">
+                        <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type ComboBox}}, Path=SelectedItem}" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </ComboBox>
+            <ContentControl
+                Grid.Row="1"
+                Background="{StaticResource DarkBackground}"
+                Content="{Binding CurrentDevice, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+            <ScrollViewer
+                Grid.Row="1"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                VerticalScrollBarVisibility="Hidden">
+                <StackPanel
+                    Margin="0,10,10,10"
+                    VerticalAlignment="Top"
+                    hd:Growl.Token="AddResult" />
+            </ScrollViewer>
+
+            <!--<ContentControl.Style>
+        <Style TargetType="{x:Type ContentControl}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding SelectedIndex, ElementName=cbx_type, Mode=TwoWay}" Value="1">
+                    <Setter Property="Content">
+                        <Setter.Value>
+                            <local:ModbusRtuDeviceView />
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding SelectedIndex, ElementName=cbx_type, Mode=TwoWay}" Value="0">
+                    <Setter Property="Content">
+                        <Setter.Value>
+                            <local:ModbusTcpDeviceView />
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding SelectedIndex, ElementName=cbx_type, Mode=TwoWay}" Value="2">
+                    <Setter Property="Content">
+                        <Setter.Value>
+                            <local:SiemensDeviceView />
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding SelectedIndex, ElementName=cbx_type, Mode=TwoWay}" Value="3">
+                    <Setter Property="Content">
+                        <Setter.Value>
+                            <local:MitsubishiDeviceView />
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding SelectedIndex, ElementName=cbx_type, Mode=TwoWay}" Value="4">
+                    <Setter Property="Content">
+                        <Setter.Value>
+                            <local:OmronFinsDeviceView />
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding SelectedIndex, ElementName=cbx_type, Mode=TwoWay}" Value="5">
+                    <Setter Property="Content">
+                        <Setter.Value>
+                            <local:AllenBradleyDeviceView />
+                        </Setter.Value>
+                    </Setter>
+                </DataTrigger>
+
+
+            </Style.Triggers>
+        </Style>
+    </ContentControl.Style>-->
+
+            <Grid Grid.Row="2" Background="{StaticResource MaterialDesignDarkSeparatorBackground}">
+                <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+
+                    <Button
+                        MinWidth="80"
+                        Margin="10"
+                        HorizontalAlignment="Center"
+                        md:TextFieldAssist.SuffixText="取消"
+                        Command="{Binding CancelCommand}"
+                        Style="{StaticResource Icon.Button}">
+                        <md:PackIcon
+                            Width="20"
+                            Height="20"
+                            Kind="HomeRemove" />
+
+                    </Button>
+                    <Button
+                        MinWidth="80"
+                        Margin="10"
+                        HorizontalAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        md:TextFieldAssist.SuffixText="添加"
+                        Command="{Binding AddCommand}"
+                        Style="{StaticResource Icon.Button}">
+                        <md:PackIcon
+                            Width="20"
+                            Height="20"
+                            Kind="HomePlus" />
+                    </Button>
+                </StackPanel>
+
+            </Grid>
+        </Grid>
+
+    </DockPanel>
+
+</UserControl>

@@ -1,0 +1,175 @@
+﻿<UserControl
+    x:Class="CommunicationAssistantApp.Views.DeviceManagementView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:local="clr-namespace:CommunicationAssistantApp.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    Background="{StaticResource mainContentBg}"
+    mc:Ignorable="d">
+    <Grid Background="{StaticResource mainContentBg}">
+        <Border Style="{StaticResource mainBorder}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="60" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+
+                    <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                        <md:PackIcon
+                            VerticalAlignment="Center"
+                            Foreground="{StaticResource topFunctionText}"
+                            Kind="Devices" />
+                        <TextBlock
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Style="{StaticResource Navigate.Top.TextBlock}"
+                            Text="设备列表" />
+                    </StackPanel>
+                    <Border
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource TextBoxShadow.Border}">
+                        <TextBox Style="{StaticResource Nagivate.Search.TextBox}" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                    </Border>
+
+
+                    <Button
+                        Width="100"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        md:ButtonAssist.CornerRadius="20"
+                        BorderBrush="{StaticResource topFunctionText}"
+                        BorderThickness="1"
+                        Command="{Binding AddCommand}"
+                        Content="新增设备"
+                        Style="{StaticResource Add.Button}" />
+                </Grid>
+
+                <Grid Grid.Row="1">
+                    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Hidden">
+                        <DataGrid
+                            x:Name="dataGrid"
+                            AutoGenerateColumns="False"
+                            Background="Transparent"
+                            CanUserAddRows="False"
+                            CanUserDeleteRows="False"
+                            IsReadOnly="True"
+                            ItemsSource="{Binding DeviceCollection}">
+                            <DataGrid.RowStyle>
+                                <Style TargetType="{x:Type DataGridRow}">
+                                    <Setter Property="Background" Value="Transparent" />
+                                </Style>
+                            </DataGrid.RowStyle>
+                            <DataGrid.CellStyle>
+                                <Style BasedOn="{StaticResource DataGridCellStyle}" TargetType="{x:Type DataGridCell}" />
+
+                            </DataGrid.CellStyle>
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="{x:Type DataGridColumnHeader}">
+                                    <Setter Property="Foreground" Value="{StaticResource cardHead}" />
+                                    <Setter Property="Background" Value="Transparent" />
+                                    <Setter Property="Margin" Value="5,0,0,0" />
+                                    <Setter Property="HorizontalAlignment" Value="Center" />
+                                    <Setter Property="VerticalAlignment" Value="Center" />
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn MinWidth="100" Header="名称">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Style="{StaticResource DataGridTextBlock}" Text="{Binding DeviceName}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn MinWidth="100" Header="设备类型">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Opacity="0.8"
+                                                Style="{StaticResource DataGridTextBlock}"
+                                                Text="{Binding DeviceType}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn Width="50" Header="状态">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Ellipse
+                                                x:Name="ellipse"
+                                                Width="20"
+                                                Height="20"
+                                                Fill="Red">
+                                                <i:Interaction.Triggers>
+                                                    <i:DataTrigger Binding="{Binding State}" Value="1">
+                                                        <i:GoToStateAction StateName="onLine" />
+                                                    </i:DataTrigger>
+                                                </i:Interaction.Triggers>
+                                                <VisualStateManager.VisualStateGroups>
+                                                    <VisualStateGroup x:Name="RunState">
+                                                        <VisualState x:Name="onLine">
+                                                            <Storyboard>
+                                                                <ColorAnimation
+                                                                    Storyboard.TargetName="ellipse"
+                                                                    Storyboard.TargetProperty="Fill"
+                                                                    To="Green"
+                                                                    Duration="0:0:0.1" />
+                                                            </Storyboard>
+                                                        </VisualState>
+                                                        <VisualState x:Name="offLine">
+                                                            <!--<Storyboard>
+                                                                <ColorAnimation
+                                                                    Storyboard.TargetName="ellipse"
+                                                                    Storyboard.TargetProperty="Fill"
+                                                                    To="Red"
+                                                                    Duration="0:0:0.1" />
+                                                            </Storyboard>-->
+                                                        </VisualState>
+                                                    </VisualStateGroup>
+                                                </VisualStateManager.VisualStateGroups>
+                                            </Ellipse>
+
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn MinWidth="120" Header="更新时间">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Style="{StaticResource DataGridTextBlock}" Text="{Binding UpdateTime, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTemplateColumn MinWidth="120" Header="操作">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button
+                                                    Width="60"
+                                                    Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid, Mode=FindAncestor}}"
+                                                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=DataGrid, Mode=FindAncestor}, Path=SelectedItem}"
+                                                    Content="编辑"
+                                                    Style="{StaticResource Edit.Button}" />
+                                                <Button
+                                                    Width="60"
+                                                    Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid, Mode=FindAncestor}}"
+                                                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType=DataGrid, Mode=FindAncestor}, Path=SelectedItem}"
+                                                    Content="删除"
+                                                    Style="{StaticResource Delete.Button}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+
+</UserControl>
